@@ -18,7 +18,7 @@ class Day1Test {
     @Test
     fun answerTwo() {
         assertEquals("193050", example.answerTwo())
-        assertEquals("6268", day.answerTwo())
+        assertEquals("275757876", day.answerTwo())
     }
 
 

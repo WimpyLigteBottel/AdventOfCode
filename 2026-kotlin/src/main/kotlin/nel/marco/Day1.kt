@@ -13,13 +13,12 @@ class Day1(
             list[it.toInt()] = list.getOrDefault(it.toInt(), 0) + 1
         }
 
-        val sorted = list.map {
-            it.key to it.value
-        }.sortedByDescending { it.second}
-            .take(3)
-
-
-        return "${sorted[0].first * sorted[1].first * sorted[2].first}"
+        return list
+            .map { it.key to it.value } // make pairs to make it easier
+            .sortedByDescending { it.second } // sort it accordingly (most common will be first)
+            .take(3) // Take only
+            .fold(1L) { acc, i -> acc * i.first }
+            .toString()
     }
 
     override fun answerTwo(): String {
@@ -30,13 +29,12 @@ class Day1(
             list[it.toInt()] = list.getOrDefault(it.toInt(), 0) + 1
         }
 
-        val sorted = list.map {
-            it.key to it.value
-        }.sortedBy { it.second}
-            .take(3)
-
-
-        return "${sorted[0].first * sorted[1].first * sorted[2].first}"
+        return list
+            .map { it.key to it.value } // make pairs to make it easier
+            .sortedBy { it.second } // sort it accordingly (most common will be first)
+            .take(3) // Take only
+            .fold(1L) { acc, i -> acc * i.first }
+            .toString()
     }
 
 }
