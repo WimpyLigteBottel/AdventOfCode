@@ -1,39 +1,44 @@
 package nel.marco
 
+import kotlin.Int as Count
+import kotlin.String as ContainerId
+
 
 class Day1(
     useExample: Boolean = false,
     useMac: Boolean = true,
 ) : Day(dayNumber = 1, useExample = useExample, macBook = useMac) {
-    override fun answerOne(): String {
+    override fun answerOne(): ContainerId {
 
-        val list = mutableMapOf<Int, Int>()
-
-        readInput.forEach {
-            list[it.toInt()] = list.getOrDefault(it.toInt(), 0) + 1
-        }
+        val list = populateContainers()
 
         return list
-            .map { it.key to it.value } // make pairs to make it easier
-            .sortedByDescending { it.second } // sort it accordingly (most common will be first)
+            .entries
+            .sortedByDescending { it.value } // sort it accordingly (most common will be first)
             .take(3) // Take only
-            .fold(1L) { acc, i -> acc * i.first }
+            .fold(1L) { acc, i -> acc * i.key.toInt() }
             .toString()
     }
 
-    override fun answerTwo(): String {
-
-        val list = mutableMapOf<Int, Int>()
+    private fun populateContainers(): MutableMap<ContainerId, Count> {
+        val list = mutableMapOf<ContainerId, Count>()
 
         readInput.forEach {
-            list[it.toInt()] = list.getOrDefault(it.toInt(), 0) + 1
+            val current = list.getOrDefault(it, 0)
+            list[it] = current + 1
         }
 
         return list
-            .map { it.key to it.value } // make pairs to make it easier
-            .sortedBy { it.second } // sort it accordingly (most common will be first)
+    }
+
+    override fun answerTwo(): ContainerId {
+        val list = populateContainers()
+
+        return list
+            .entries
+            .sortedBy { it.value } // sort it accordingly (most common will be first)
             .take(3) // Take only
-            .fold(1L) { acc, i -> acc * i.first }
+            .fold(1L) { acc, i -> acc * i.key.toInt() }
             .toString()
     }
 
