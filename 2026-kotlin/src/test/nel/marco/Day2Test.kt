@@ -21,7 +21,7 @@ class Day2Test {
 
         example.updateReadInput(list = mutableListOf("roygbvroygbvroygbv"))
         assertEquals("103", example.answerTwo())
-        assertEquals("????", day.answerTwo())
+        assertEquals("6097", day.answerTwo())
     }
 
 

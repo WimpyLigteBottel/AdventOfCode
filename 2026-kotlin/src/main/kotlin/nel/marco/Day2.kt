@@ -5,33 +5,28 @@ class Day2(
     useMac: Boolean = true,
 ) : Day(dayNumber = 2, useExample = useExample, macBook = useMac) {
     override fun answerOne(): String {
-        var program = readInput.first()
-        var line = "roygbv"
-
-        var position = 0
-
-        var totalDistance = executeProgram(program, position, line)
+        val program = readInput.first()
+        val totalDistance = executeProgram(program)
 
         return "$totalDistance"
     }
 
     private fun executeProgram(
         program: String,
-        position: Int,
-        line: String,
     ): Int {
         var program1 = program
-        var position1 = position
+        val line = "roygbv"
+        var position = 0
         var totalDistance = 0
 
         while (program1.isNotEmpty()) {
             val color = program1.take(1).first()
-            if (position1 >= line.length - 1) {
-                position1 = 0
+            if (position >= line.length - 1) {
+                position = 0
             } else {
-                position1++
+                position++
             }
-            if (line[position1] == color) {
+            if (line[position] == color) {
                 program1 = program1.drop(1)
             }
             totalDistance++
@@ -50,9 +45,7 @@ class Day2(
         newPogram.addAll(program.filter { it == "y" })
         newPogram.addAll(program.filter { it == "o" })
 
-        println(newPogram)
-
-        var totalDistance = executeProgram(newPogram.joinToString(""), 0, "roygbv")
+        var totalDistance = executeProgram(newPogram.joinToString(""))
 
         return "$totalDistance"
     }
