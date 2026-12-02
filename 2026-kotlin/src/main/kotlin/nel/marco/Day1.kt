@@ -23,10 +23,11 @@ class Day1(
     private fun populateContainers(): MutableMap<ContainerId, Count> {
         val list = mutableMapOf<ContainerId, Count>()
 
-        readInput.forEach {
-            val current = list.getOrDefault(it, 0)
-            list[it] = current + 1
-        }
+        readInput.asSequence()
+            .forEach {
+                var current = list.getOrDefault(it, 0)
+                list[it] = ++current
+            }
 
         return list
     }
