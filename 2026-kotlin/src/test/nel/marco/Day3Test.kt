@@ -10,11 +10,25 @@ class Day3Test {
 
     @Test
     fun answerOne() {
-
-        assertEquals("???", example.answerOne())
-        assertEquals("???", day.answerOne())
+        assertEquals("2", example.answerOne())
+        assertEquals("273", day.answerOne())
     }
 
+
+    @Test
+    fun `testing squares 1 bigger and rotated is included there should be 1`() {
+        example.updateReadInput(
+            mutableListOf(
+                "..#..",
+                ".....",
+                "#...#",
+                ".....",
+                "..#.."
+            )
+        )
+
+        assertEquals("1", example.answerTwo())
+    }
 
     @Test
     fun answerTwo() {
@@ -25,12 +39,12 @@ class Day3Test {
 
 
     @Test
-    fun avgPart(){
-        MarcoUtil.avgTime("day 3 part 1", 5){
+    fun avgPart() {
+        MarcoUtil.avgTime("day 3 part 1", 5) {
             day.answerOne()
         }
 
-        MarcoUtil.avgTime("day 3 part 2",5 ){
+        MarcoUtil.avgTime("day 3 part 2", 5) {
             day.answerTwo()
         }
     }

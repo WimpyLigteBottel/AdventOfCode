@@ -4,6 +4,12 @@ data class Point(open var x: Int = 0, open var y: Int = 0, open var value: Strin
 
     val isDigitRegex = "\\d".toRegex()
 
+    fun updateValueFromMap(map: List<List<String>>): Point {
+        // generally i flip the it to make it work from top to bottom
+        this.value = map[this.y][this.x]
+        return this
+    }
+
     constructor(pair: Pair<Int, Int>) : this(0, 0) {
         this.x = pair.first
         this.y = pair.second
